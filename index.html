@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 1: The Magic And Sorcery — Story by Nicki Eldnorway</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #060814;
+      --bg-mid: #0e1329;
+      --bg-card: rgba(13, 18, 40, 0.86);
+      --gold: #f4c45d;
+      --gold-dim: #b88b32;
+      --gold-soft: rgba(244, 196, 93, 0.16);
+      --text-main: #f3efe4;
+      --text-muted: #b7b19e;
+      --cyan: #38bdf8;
+      --emerald: #34d399;
+      --violet: #c084fc;
+      --crimson: #f43f5e;
+      --border-ornate: rgba(244, 196, 93, 0.38);
+      --shadow-glow: 0 0 28px rgba(244, 196, 93, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 18%, #182048 0%, var(--bg-mid) 42%, var(--bg-deep) 100%);
+      color: var(--text-main);
+      font-family: 'Crimson Pro', Georgia, serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Animated Full-Screen Arcane Canvas */
+    #arcaneCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Subtle Vignette */
+    .vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(circle at center, transparent 45%, rgba(4, 5, 12, 0.72) 100%);
+    }
+
+    /* Screen Shake Animation */
+    .shake {
+      animation: screenShake 0.42s cubic-bezier(.36,.07,.19,.97) both;
+    }
+    @keyframes screenShake {
+      10%, 90% { transform: translate3d(-3px, 1px, 0); }
+      20%, 80% { transform: translate3d(4px, -2px, 0); }
+      30%, 50%, 70% { transform: translate3d(-6px, 3px, 0); }
+      40%, 60% { transform: translate3d(6px, -3px, 0); }
+    }
+
+    /* Top Persistent Controls Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      width: 100%;
+      background: rgba(7, 10, 24, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-ornate);
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+    }
+
+    .controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .ctrl-btn {
+      background: rgba(244, 196, 93, 0.1);
+      color: var(--text-main);
+      border: 1px solid var(--border-ornate);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .ctrl-btn:hover {
+      background: rgba(244, 196, 93, 0.24);
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+    .ctrl-btn.active {
+      background: rgba(244, 196, 93, 0.28);
+      border-color: var(--gold);
+      color: var(--gold);
+      box-shadow: 0 0 12px rgba(244, 196, 93, 0.28);
+    }
+
+    .vol-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(244, 196, 93, 0.24);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+    .vol-wrap input[type="range"] {
+      width: 68px;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    /* Main Container */
+    .app-shell {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 18px 14px 42px;
+      min-height: calc(100vh - 64px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      margin-bottom: 14px;
+      display: none;
+    }
+    .progress-wrap.visible {
+      display: block;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+      letter-spacing: 0.05em;
+    }
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(244, 196, 93, 0.28);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #b88b32, #f4c45d, #ffe8a3);
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    /* Ornate Card */
+    .stage-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-ornate);
+      border-radius: 22px;
+      padding: 28px 22px;
+      box-shadow: var(--shadow-glow), 0 24px 60px rgba(0, 0, 0, 0.6);
+      position: relative;
+      overflow: hidden;
+      animation: fadeUp 0.55s ease;
+    }
+    .stage-card::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(244, 196, 93, 0.14);
+      border-radius: 16px;
+      pointer-events: none;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .scene-tag {
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .title-hero {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.9rem, 5vw, 3.2rem);
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.15;
+      background: linear-gradient(180deg, #fff5d6 0%, #f4c45d 55%, #b88b32 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 4px 24px rgba(244, 196, 93, 0.25);
+      margin-bottom: 10px;
+    }
+
+    .scene-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.35rem, 3.2vw, 1.95rem);
+      font-weight: 700;
+      text-align: center;
+      color: var(--gold);
+      margin-bottom: 14px;
+      letter-spacing: 0.04em;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 1.18rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      letter-spacing: 0.03em;
+    }
+
+    .author-badge {
+      display: inline-block;
+      margin: 0 auto 24px;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--border-ornate);
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+    }
+
+    .crest-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    /* Story Text Box */
+    .story-scroll {
+      background: rgba(5, 8, 20, 0.68);
+      border: 1px solid rgba(244, 196, 93, 0.26);
+      border-radius: 16px;
+      padding: 18px 20px;
+      font-size: clamp(1.08rem, 2.2vw, 1.28rem);
+      line-height: 1.7;
+      color: #f8f4e8;
+      margin-bottom: 18px;
+      position: relative;
+    }
+    .story-scroll .speaker-pill {
+      display: inline-block;
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: var(--cyan);
+    }
+    .story-scroll .speaker-pill.luman {
+      background: rgba(244, 196, 93, 0.16);
+      border-color: rgba(244, 196, 93, 0.6);
+      color: var(--gold);
+    }
+    .story-scroll .speaker-pill.dark {
+      background: rgba(244, 63, 94, 0.16);
+      border-color: rgba(244, 63, 94, 0.6);
+      color: #fb7185;
+    }
+
+    /* Voice Toolbar inside scene */
+    .voice-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(244, 196, 93, 0.18);
+      border-radius: 14px;
+      padding: 9px 12px;
+      margin-bottom: 18px;
+    }
+    .voice-select {
+      background: #0d1226;
+      color: var(--text-main);
+      border: 1px solid var(--border-ornate);
+      border-radius: 10px;
+      padding: 5px 9px;
+      font-size: 0.85rem;
+      max-width: 220px;
+    }
+
+    /* Primary Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #f9d87c 0%, #d9a43d 100%);
+      color: #161005;
+      border: 1px solid #ffebb0;
+      border-radius: 999px;
+      padding: 13px 28px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      cursor: pointer;
+      box-shadow: 0 6px 22px rgba(244, 196, 93, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-gold:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(244, 196, 93, 0.5);
+    }
+    .btn-gold:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      filter: grayscale(0.4);
+    }
+
+    .btn-outline {
+      background: rgba(244, 196, 93, 0.08);
+      color: var(--gold);
+      border: 1px solid var(--border-ornate);
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-outline:hover {
+      background: rgba(244, 196, 93, 0.2);
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .btn-danger {
+      background: linear-gradient(180deg, #fb7185 0%, #be123c 100%);
+      color: #fff;
+      border: 1px solid #fecdd3;
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(244, 63, 94, 0.35);
+      transition: all 0.2s ease;
+    }
+    .btn-danger:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Interactive Mini-Game Area */
+    .activity-box {
+      background: rgba(18, 24, 54, 0.72);
+      border: 1px dashed rgba(244, 196, 93, 0.45);
+      border-radius: 16px;
+      padding: 18px;
+      margin: 16px 0;
+      text-align: center;
+    }
+    .activity-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.98rem;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    .activity-hint {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    /* Scene 1 Relics Grid */
+    .relics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+    .relic-card {
+      background: rgba(8, 12, 28, 0.85);
+      border: 1px solid rgba(244, 196, 93, 0.28);
+      border-radius: 14px;
+      padding: 14px 10px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      position: relative;
+    }
+    .relic-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: 0 0 18px rgba(244, 196, 93, 0.28);
+    }
+    .relic-card.discovered {
+      border-color: var(--emerald);
+      background: rgba(16, 48, 42, 0.55);
+      box-shadow: 0 0 18px rgba(52, 211, 153, 0.24);
+    }
+    .relic-icon {
+      font-size: 2rem;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .relic-name {
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .relic-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Spell Arena (Scene 3 & Scene 5) */
+    .spell-arena {
+      position: relative;
+      width: 100%;
+      height: 230px;
+      background: radial-gradient(circle at center, rgba(48, 16, 62, 0.48), rgba(6, 8, 20, 0.92));
+      border: 1px solid rgba(244, 63, 94, 0.4);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .spell-orb {
+      position: absolute;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-align: center;
+      color: #fff;
+      cursor: pointer;
+      user-select: none;
+      animation: floatOrb 2.4s ease-in-out infinite;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+    .spell-orb.dark {
+      background: radial-gradient(circle at 30% 30%, #fb7185, #9f1239 58%, #3b0764 100%);
+      border: 2px solid #fda4af;
+      box-shadow: 0 0 22px rgba(244, 63, 94, 0.72);
+    }
+    .spell-orb.sigil {
+      background: radial-gradient(circle at 30% 30%, #e879f9, #7e22ce 60%, #1e1b4b 100%);
+      border: 2px solid #f0abfc;
+      box-shadow: 0 0 24px rgba(192, 132, 252, 0.78);
+    }
+    .spell-orb:active {
+      transform: scale(0.84);
+    }
+    @keyframes floatOrb {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Scene 4 Mirror Reveal */
+    .vision-mirror {
+      width: 190px;
+      height: 190px;
+      margin: 12px auto;
+      border-radius: 50%;
+      border: 4px solid var(--gold);
+      background: radial-gradient(circle, rgba(192, 132, 252, 0.35), rgba(10, 12, 32, 0.96));
+      box-shadow: 0 0 34px rgba(244, 196, 93, 0.35), inset 0 0 30px rgba(192, 132, 252, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      font-size: 3.1rem;
+      padding: 10px;
+    }
+    .vision-mirror:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 46px rgba(244, 63, 94, 0.5), inset 0 0 36px rgba(244, 63, 94, 0.4);
+    }
+
+    /* Status Pill */
+    .feedback-pill {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: var(--emerald);
+    }
+    .feedback-pill.warn {
+      background: rgba(244, 63, 94, 0.16);
+      border-color: rgba(244, 63, 94, 0.5);
+      color: #fda4af;
+    }
+
+    /* Stats Grid on Final Screen */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .stat-card {
+      background: rgba(6, 9, 22, 0.78);
+      border: 1px solid var(--border-ornate);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+    .stat-val {
+      font-family: 'Cinzel', serif;
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+    .stat-lbl {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Navigation Footer */
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(244, 196, 93, 0.18);
+    }
+
+    /* Full Story Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(3, 5, 14, 0.84);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-scroll {
+      width: 100%;
+      max-width: 720px;
+      max-height: 88vh;
+      background: linear-gradient(180deg, #131936 0%, #090d20 100%);
+      border: 2px solid var(--gold-dim);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.85), 0 0 36px rgba(244, 196, 93, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .verbatim-pre {
+      background: rgba(4, 6, 16, 0.82);
+      border: 1px solid rgba(244, 196, 93, 0.28);
+      border-radius: 14px;
+      padding: 18px;
+      color: #f8f4e8;
+      font-family: 'Crimson Pro', Georgia, serif;
+      font-size: 1.08rem;
+      line-height: 1.68;
+      white-space: pre-wrap;
+      overflow-y: auto;
+      max-height: 52vh;
+      user-select: text;
+    }
+
+    /* Toast Message (never uses alert) */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      z-index: 80;
+      background: rgba(16, 22, 48, 0.96);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: 'Cinzel', serif;
+      font-size: 0.88rem;
+      padding: 10px 20px;
+      border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      transition: transform 0.3s ease;
+      pointer-events: none;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      .stage-card { padding: 20px 15px; }
+      .top-bar { padding: 8px 10px; }
+      .brand-mini { font-size: 0.78rem; }
+      .spell-orb { width: 68px; height: 68px; font-size: 0.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Animated Canvas Background -->
+  <canvas id="arcaneCanvas"></canvas>
+  <div class="vignette"></div>
+
+  <!-- Persistent Controls Bar -->
+  <header class="top-bar">
+    <div class="brand-mini">
+      <span>✦</span>
+      <span>The Magic And Sorcery</span>
+    </div>
+    <div class="controls-group">
+      <button class="ctrl-btn active" id="btnToggleMusic" title="Toggle Background Music">🎵 Music: ON</button>
+      <button class="ctrl-btn active" id="btnToggleSfx" title="Toggle Sound Effects">✨ SFX: ON</button>
+      <button class="ctrl-btn active" id="btnToggleAutoVoice" title="Toggle Auto-Voice Narration">🗣️ Auto-Voice: ON</button>
+      <div class="vol-wrap" title="Master Volume">
+        <span style="font-size:0.8rem;">🔊</span>
+        <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.55" />
+      </div>
+      <button class="ctrl-btn" id="btnOpenStory">📜 Full Story</button>
+    </div>
+  </header>
+
+  <!-- Main App Shell -->
+  <main class="app-shell">
+    <!-- Progress Indicator -->
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-meta">
+        <span id="progressLabel">Scene 1 of 6</span>
+        <span id="scoreLabel">Discipline: 0 | Banished: 0</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- Dynamic Stage Container -->
+    <section id="stageRoot"></section>
+  </main>
+
+  <!-- Full Original Verbatim Story Modal -->
+  <div class="modal-backdrop" id="storyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-scroll">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+        <h2 id="modalTitle" style="font-family:'Cinzel', serif; color:var(--gold); font-size:1.2rem;">
+          📜 Full Original Story (Verbatim Copy-Paste)
+        </h2>
+        <button class="ctrl-btn" id="btnCloseStory">✕ Close</button>
+      </div>
+      <p style="font-size:0.95rem; color:var(--text-muted);">
+        Every single word and line preserved exactly as written by <strong>Nicki Eldnorway</strong> — no skips, no shortcuts.
+      </p>
+      <pre class="verbatim-pre" id="verbatimStoryBox"></pre>
+      <div class="btn-row" style="margin-top:4px;">
+        <button class="btn-gold" id="btnCopyStory">📋 Copy Full Exact Story</button>
+        <button class="btn-outline" id="btnReadFullStory">🔊 Read Full Story Aloud</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    // =========================================================================
+    // 1. EXACT VERBATIM STORY DATA (ZERO SKIPS, ZERO SHORTCUTS)
+    // =========================================================================
+    const FULL_ORIGINAL_STORY = `March 2 2017
+
+Chapter 1
+
+The Magic And Sorcery
+
+Story by Nicki Eldnorway
+
+Once upon a time in a far eastern world there lived a place for the histories of magic the magic includes potions, dark spells, legendary spells and the mistrusting spells those spells are magic were only teach for laws and privacy of the Professor who is Professor Luman, he was a proficient worker indeed by the use for this magic sorcery he delivers his factor to expel those dark spells for dark sides obtain for when he teaches also the fellow classmates he complain to don’t use magic first until it was not obey by the law of Professor Luman.Few of them used a magic disobeyed by a law called dark spells, mistrusting spellsthen when Professor Luman see the image of them for his fellow classmates he knew that his fellow classmates of few ofthem is a sorcery. The Professor expelled them because its bad. Kill all dark sides magic disobey by the law.
+
+Moral Lesson: Even in the magical training experience you must learn to know also that there was a discipline to apply so there’s nothing exists with dark spells, mistrust for sorcery.`;
+
+    // Scene-by-scene verbatim split (reconcatenates to the exact story)
+    const SCENES = [
+      {
+        id: 1,
+        tag: "Scene 1 of 6 • The Academy Hall",
+        title: "The Far Eastern World of Magic",
+        speaker: "Narrator",
+        speakerClass: "",
+        voicePreset: "narrator",
+        text: "Once upon a time in a far eastern world there lived a place for the histories of magic the magic includes potions, dark spells, legendary spells and the mistrusting spells",
+        activityType: "relics"
+      },
+      {
+        id: 2,
+        tag: "Scene 2 of 6 • The Sacred Warning",
+        title: "The Law of Professor Luman",
+        speaker: "Professor Luman & Narrator",
+        speakerClass: "luman",
+        voicePreset: "luman",
+        text: "those spells are magic were only teach for laws and privacy of the Professor who is Professor Luman, he was a proficient worker indeed by the use for this magic sorcery he delivers his factor to expel those dark spells for dark sides obtain for when he teaches also the fellow classmates he complain to don’t use magic first until it was not obey by the law of Professor Luman.",
+        activityType: "choice"
+      },
+      {
+        id: 3,
+        tag: "Scene 3 of 6 • Forbidden Magic",
+        title: "The Disobedience — Dark & Mistrusting Spells",
+        speaker: "Fellow Classmates (Whispering)",
+        speakerClass: "dark",
+        voicePreset: "classmate",
+        text: "Few of them used a magic disobeyed by a law called dark spells, mistrusting spells",
+        activityType: "detectOrbs"
+      },
+      {
+        id: 4,
+        tag: "Scene 4 of 6 • The Arcane Vision",
+        title: "Professor Luman Sees the Image",
+        speaker: "Professor Luman",
+        speakerClass: "luman",
+        voicePreset: "luman",
+        text: "then when Professor Luman see the image of them for his fellow classmates he knew that his fellow classmates of few ofthem is a sorcery.",
+        activityType: "mirror"
+      },
+      {
+        id: 5,
+        tag: "Scene 5 of 6 • Judgment & Banishing",
+        title: "Expulsion & Banishing Dark Magic",
+        speaker: "Professor Luman — Verdict",
+        speakerClass: "dark",
+        voicePreset: "luman",
+        text: "The Professor expelled them because its bad. Kill all dark sides magic disobey by the law.",
+        activityType: "banishSigils"
+      },
+      {
+        id: 6,
+        tag: "Scene 6 of 6 • Epilogue",
+        title: "The Moral Lesson",
+        speaker: "Narrator — Moral Lesson",
+        speakerClass: "",
+        voicePreset: "narrator",
+        text: "Moral Lesson: Even in the magical training experience you must learn to know also that there was a discipline to apply so there’s nothing exists with dark spells, mistrust for sorcery.",
+        activityType: "moral"
+      }
+    ];
+
+    // =========================================================================
+    // 2. GAME STATE
+    // =========================================================================
+    const state = {
+      screen: "title", // "title" | "scene"
+      sceneIndex: 0,
+      musicOn: true,
+      sfxOn: true,
+      autoVoice: true,
+      volume: 0.55,
+      disciplineScore: 0,
+      disobedienceCount: 0,
+      darkBanished: 0,
+      relicsFound: { potions: false, dark: false, legendary: false, mistrust: false },
+      choiceMade: null,
+      orbsDetected: 0,
+      mirrorRevealed: false,
+      sigilsBanished: 0,
+      selectedVoiceURI: ""
+    };
+
+    // =========================================================================
+    // 3. WEB AUDIO API ENGINE (MUSIC + SFX — 100% OFFLINE)
+    // =========================================================================
+    class AudioEngine {
+      constructor() {
+        this.ctx = null;
+        this.masterGain = null;
+        this.musicTimer = null;
+        this.step = 0;
+        // Far-eastern pentatonic frequencies (D minor / F major pentatonic feel)
+        this.melody = [
+          293.66, 329.63, 440.00, 392.00, 329.63, 293.66, 261.63, 293.66,
+          440.00, 523.25, 587.33, 523.25, 440.00, 392.00, 329.63, 293.66
+        ];
+        this.bass = [146.83, 146.83, 196.00, 146.83, 130.81, 130.81, 110.00, 146.83];
+      }
+
+      unlock() {
+        try {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            this.ctx = new AudioCtx();
+            this.masterGain = this.ctx.createGain();
+            this.masterGain.gain.value = state.volume;
+            this.masterGain.connect(this.ctx.destination);
+          }
+          if (this.ctx.state === "suspended") {
+            this.ctx.resume();
+          }
+          this.startMusicLoop();
+        } catch (err) {
+          console.warn("Audio unlock skipped:", err);
+        }
+      }
+
+      setVolume(v) {
+        state.volume = v;
+        if (this.masterGain && this.ctx) {
+          this.masterGain.gain.setTargetAtTime(v, this.ctx.currentTime, 0.05);
+        }
+      }
+
+      startMusicLoop() {
+        if (this.musicTimer) return;
+        this.musicTimer = setInterval(() => {
+          if (!state.musicOn || !this.ctx || this.ctx.state !== "running") return;
+          const now = this.ctx.currentTime;
+          const freq = this.melody[this.step % this.melody.length];
+          // Soft harp/bell note
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.08, now + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.15);
+          osc.connect(gain);
+          gain.connect(this.masterGain);
+          osc.start(now);
+          osc.stop(now + 1.2);
+
+          // Occasional warm pad bass note
+          if (this.step % 2 === 0) {
+            const bFreq = this.bass[Math.floor(this.step / 2) % this.bass.length];
+            const bOsc = this.ctx.createOscillator();
+            const bGain = this.ctx.createGain();
+            bOsc.type = "sine";
+            bOsc.frequency.setValueAtTime(bFreq, now);
+            bGain.gain.setValueAtTime(0.0001, now);
+            bGain.gain.linearRampToValueAtTime(0.055, now + 0.25);
+            bGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.9);
+            bOsc.connect(bGain);
+            bGain.connect(this.masterGain);
+            bOsc.start(now);
+            bOsc.stop(now + 2.0);
+          }
+
+          this.step++;
+        }, 620);
+      }
+
+      playChime() {
+        if (!state.sfxOn) return;
+        this.unlock();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        [587.33, 880, 1174.66].forEach((f, i) => {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(f, now + i * 0.06);
+          g.gain.setValueAtTime(0.001, now + i * 0.06);
+          g.gain.exponentialRampToValueAtTime(0.11, now + i * 0.06 + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.06 + 0.45);
+          osc.connect(g);
+          g.connect(this.masterGain);
+          osc.start(now + i * 0.06);
+          osc.stop(now + i * 0.06 + 0.48);
+        });
+      }
+
+      playPotionSparkle() {
+        if (!state.sfxOn) return;
+        this.unlock();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        for (let i = 0; i < 4; i++) {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = "sine";
+          const startF = 420 + i * 160;
+          osc.frequency.setValueAtTime(startF, now + i * 0.07);
+          osc.frequency.exponentialRampToValueAtTime(startF * 1.45, now + i * 0.07 + 0.14);
+          g.gain.setValueAtTime(0.001, now + i * 0.07);
+          g.gain.exponentialRampToValueAtTime(0.1, now + i * 0.07 + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.07 + 0.25);
+          osc.connect(g);
+          g.connect(this.masterGain);
+          osc.start(now + i * 0.07);
+          osc.stop(now + i * 0.07 + 0.28);
+        }
+      }
+
+      playDarkZap() {
+        if (!state.sfxOn) return;
+        this.unlock();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(160, now);
+        osc.frequency.exponentialRampToValueAtTime(48, now + 0.38);
+        g.gain.setValueAtTime(0.16, now);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
+        osc.connect(g);
+        g.connect(this.masterGain);
+        osc.start(now);
+        osc.stop(now + 0.45);
+      }
+
+      playGongShatter() {
+        if (!state.sfxOn) return;
+        this.unlock();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        [110, 165, 224, 330].forEach((f) => {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(f, now);
+          osc.frequency.exponentialRampToValueAtTime(f * 0.92, now + 1.1);
+          g.gain.setValueAtTime(0.12, now);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 1.15);
+          osc.connect(g);
+          g.connect(this.masterGain);
+          osc.start(now);
+          osc.stop(now + 1.2);
+        });
+      }
+
+      playVictoryChord() {
+        if (!state.sfxOn) return;
+        this.unlock();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        [293.66, 440, 587.33, 739.99, 880].forEach((f, i) => {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(f, now + i * 0.08);
+          g.gain.setValueAtTime(0.001, now + i * 0.08);
+          g.gain.exponentialRampToValueAtTime(0.1, now + i * 0.08 + 0.06);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.08 + 1.6);
+          osc.connect(g);
+          g.connect(this.masterGain);
+          osc.start(now + i * 0.08);
+          osc.stop(now + i * 0.08 + 1.7);
+        });
+      }
+    }
+
+    const audio = new AudioEngine();
+
+    // =========================================================================
+    // 4. WEB SPEECH API VOICE ENGINE
+    // =========================================================================
+    const voice = {
+      available: [],
+      loadVoices() {
+        if (!("speechSynthesis" in window)) return;
+        this.available = window.speechSynthesis.getVoices() || [];
+        if (!state.selectedVoiceURI && this.available.length > 0) {
+          const eng = this.available.find(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+          state.selectedVoiceURI = (eng || this.available[0]).voiceURI;
+        }
+      },
+      stop() {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+      },
+      pause() {
+        if ("speechSynthesis" in window && window.speechSynthesis.speaking) {
+          if (window.speechSynthesis.paused) {
+            window.speechSynthesis.resume();
+          } else {
+            window.speechSynthesis.pause();
+          }
+        }
+      },
+      speak(text, preset = "narrator") {
+        if (!("speechSynthesis" in window)) {
+          showToast("Voice narration is not supported in this browser.");
+          return;
+        }
+        this.stop();
+        const utter = new SpeechSynthesisUtterance(text);
+        if (state.selectedVoiceURI) {
+          const found = this.available.find(v => v.voiceURI === state.selectedVoiceURI);
+          if (found) utter.voice = found;
+        }
+        if (preset === "luman") {
+          utter.pitch = 0.72;
+          utter.rate = 0.9;
+        } else if (preset === "classmate") {
+          utter.pitch = 1.18;
+          utter.rate = 1.04;
+        } else {
+          utter.pitch = 1.0;
+          utter.rate = 0.94;
+        }
+        utter.volume = Math.max(0.2, state.volume);
+        window.speechSynthesis.speak(utter);
+      }
+    };
+
+    if ("speechSynthesis" in window) {
+      voice.loadVoices();
+      window.speechSynthesis.onvoiceschanged = () => voice.loadVoices();
+    }
+
+    // =========================================================================
+    // 5. ANIMATED CANVAS PARTICLES & BURSTS
+    // =========================================================================
+    const canvas = document.getElementById("arcaneCanvas");
+    const ctx2d = canvas.getContext("2d");
+    let ambientParticles = [];
+    let burstParticles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      if (ambientParticles.length === 0) {
+        for (let i = 0; i < 65; i++) {
+          ambientParticles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 2.2 + 0.6,
+            vx: (Math.random() - 0.5) * 0.25,
+            vy: -Math.random() * 0.38 - 0.08,
+            alpha: Math.random() * 0.6 + 0.2,
+            color: Math.random() > 0.25 ? "#f4c45d" : "#38bdf8"
+          });
+        }
+      }
+    }
+
+    function spawnBurst(x, y, color = "#f4c45d", count = 22) {
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+        const speed = Math.random() * 3.8 + 1.2;
+        burstParticles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          r: Math.random() * 3.2 + 1.2,
+          life: 1,
+          decay: Math.random() * 0.025 + 0.02,
+          color
+        });
+      }
+    }
+
+    function animateCanvas() {
+      ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Subtle glowing arcane ring
+      const cx = canvas.width / 2;
+      const cy = canvas.height * 0.42;
+      const minDim = Math.min(canvas.width, canvas.height);
+      const t = performance.now() * 0.0004;
+      ctx2d.save();
+      ctx2d.strokeStyle = "rgba(244, 196, 93, 0.065)";
+      ctx2d.lineWidth = 1.4;
+      ctx2d.beginPath();
+      ctx2d.arc(cx, cy, minDim * 0.34, 0, Math.PI * 2);
+      ctx2d.stroke();
+      ctx2d.beginPath();
+      ctx2d.setLineDash([8, 12]);
+      ctx2d.arc(cx, cy, minDim * 0.28, t, t + Math.PI * 2);
+      ctx2d.stroke();
+      ctx2d.restore();
+
+      // Ambient sparkles
+      ambientParticles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < -10) {
+          p.y = canvas.height + 10;
+          p.x = Math.random() * canvas.width;
+        }
+        if (p.x < -10) p.x = canvas.width + 10;
+        if (p.x > canvas.width + 10) p.x = -10;
+
+        ctx2d.beginPath();
+        ctx2d.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx2d.fillStyle = p.color;
+        ctx2d.globalAlpha = p.alpha;
+        ctx2d.fill();
+      });
+
+      // Burst particles
+      for (let i = burstParticles.length - 1; i >= 0; i--) {
+        const b = burstParticles[i];
+        b.x += b.vx;
+        b.y += b.vy;
+        b.vx *= 0.96;
+        b.vy *= 0.96;
+        b.life -= b.decay;
+        if (b.life <= 0) {
+          burstParticles.splice(i, 1);
+          continue;
+        }
+        ctx2d.beginPath();
+        ctx2d.arc(b.x, b.y, b.r * b.life, 0, Math.PI * 2);
+        ctx2d.fillStyle = b.color;
+        ctx2d.globalAlpha = b.life;
+        ctx2d.fill();
+      }
+      ctx2d.globalAlpha = 1;
+      requestAnimationFrame(animateCanvas);
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+
+    // =========================================================================
+    // 6. UI HELPERS
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.remove("show"), 2600);
+    }
+
+    function triggerShake() {
+      const el = document.getElementById("stageRoot");
+      el.classList.remove("shake");
+      void el.offsetWidth;
+      el.classList.add("shake");
+    }
+
+    function updateProgress() {
+      const wrap = document.getElementById("progressWrap");
+      if (state.screen === "title") {
+        wrap.classList.remove("visible");
+        return;
+      }
+      wrap.classList.add("visible");
+      const current = state.sceneIndex + 1;
+      const total = SCENES.length;
+      document.getElementById("progressLabel").textContent = `Scene ${current} of ${total}`;
+      document.getElementById("scoreLabel").textContent = `Discipline: ${state.disciplineScore} | Banished: ${state.darkBanished}`;
+      document.getElementById("progressFill").style.width = `${(current / total) * 100}%`;
+    }
+
+    function buildVoiceOptionsHTML() {
+      if (!voice.available || voice.available.length === 0) {
+        return `<option value="">Default Browser Voice</option>`;
+      }
+      return voice.available.map(v =>
+        `<option value="${v.voiceURI}" ${v.voiceURI === state.selectedVoiceURI ? "selected" : ""}>${v.name} (${v.lang})</option>`
+      ).join("");
+    }
+
+    // =========================================================================
+    // 7. SCENE RENDERING
+    // =========================================================================
+    function render() {
+      updateProgress();
+      const root = document.getElementById("stageRoot");
+
+      if (state.screen === "title") {
+        root.innerHTML = `
+          <div class="stage-card" style="text-align:center; padding: 38px 22px;">
+            <div class="crest-wrap">
+              <svg width="86" height="86" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                <circle cx="50" cy="50" r="44" stroke="#f4c45d" stroke-width="2" stroke-dasharray="6 4"/>
+                <circle cx="50" cy="50" r="32" stroke="#f4c45d" stroke-width="1.5" opacity="0.6"/>
+                <path d="M50 14 L58 38 L84 42 L64 58 L70 84 L50 70 L30 84 L36 58 L16 42 L42 38 Z" fill="rgba(244,196,93,0.22)" stroke="#f4c45d" stroke-width="2"/>
+                <circle cx="50" cy="50" r="7" fill="#f4c45d"/>
+              </svg>
+            </div>
+            <div class="scene-tag">March 2 2017 • Chapter 1</div>
+            <h1 class="title-hero">The Magic And Sorcery</h1>
+            <p class="subtitle">An Interactive Audio-Visual Story Game</p>
+            <div><span class="author-badge">Story by Nicki Eldnorway</span></div>
+            <p style="max-width:600px; margin: 0 auto 24px; color:var(--text-muted); font-size:1.08rem; line-height:1.6;">
+              Experience every single word verbatim with narrated voices, far-eastern pentatonic music, magical sound effects, and interactive academy trials.
+            </p>
+            <div class="btn-row">
+              <button class="btn-gold" id="btnStartGame">✦ Start Game</button>
+              <button class="btn-outline" id="btnTitleStory">📜 View Full Original Story</button>
+            </div>
+          </div>
+        `;
+        document.getElementById("btnStartGame").addEventListener("click", (e) => {
+          audio.unlock();
+          audio.playChime();
+          spawnBurst(e.clientX, e.clientY, "#f4c45d", 26);
+          state.screen = "scene";
+          state.sceneIndex = 0;
+          render();
+          if (state.autoVoice) {
+            voice.speak(SCENES[0].text, SCENES[0].voicePreset);
+          }
+        });
+        document.getElementById("btnTitleStory").addEventListener("click", openStoryModal);
+        return;
+      }
+
+      const scene = SCENES[state.sceneIndex];
+      let activityHTML = "";
+
+      if (scene.activityType === "relics") {
+        const foundCount = Object.values(state.relicsFound).filter(Boolean).length;
+        activityHTML = `
+          <div class="activity-box">
+            <div class="activity-title">✦ Academy Trial 1: Inspect the Four Histories of Magic (${foundCount}/4)</div>
+            <div class="activity-hint">Click each glowing relic below to hear its magic and awaken the archive.</div>
+            <div class="relics-grid">
+              <div class="relic-card ${state.relicsFound.potions ? "discovered" : ""}" data-relic="potions">
+                <span class="relic-icon">🧪</span>
+                <div class="relic-name">Potions</div>
+                <div class="relic-desc">${state.relicsFound.potions ? "Inspected ✓" : "Tap to inspect"}</div>
+              </div>
+              <div class="relic-card ${state.relicsFound.dark ? "discovered" : ""}" data-relic="dark">
+                <span class="relic-icon">🌑</span>
+                <div class="relic-name">Dark Spells</div>
+                <div class="relic-desc">${state.relicsFound.dark ? "Inspected ✓" : "Tap to inspect"}</div>
+              </div>
+              <div class="relic-card ${state.relicsFound.legendary ? "discovered" : ""}" data-relic="legendary">
+                <span class="relic-icon">📜</span>
+                <div class="relic-name">Legendary Spells</div>
+                <div class="relic-desc">${state.relicsFound.legendary ? "Inspected ✓" : "Tap to inspect"}</div>
+              </div>
+              <div class="relic-card ${state.relicsFound.mistrust ? "discovered" : ""}" data-relic="mistrust">
+                <span class="relic-icon">🕯️</span>
+                <div class="relic-name">Mistrusting Spells</div>
+                <div class="relic-desc">${state.relicsFound.mistrust ? "Inspected ✓" : "Tap to inspect"}</div>
+              </div>
+            </div>
+            ${foundCount === 4 ? `<div class="feedback-pill">All four histories of magic inspected! You may advance.</div>` : ""}
+          </div>
+        `;
+      } else if (scene.activityType === "choice") {
+        activityHTML = `
+          <div class="activity-box">
+            <div class="activity-title">⚖️ Academy Trial 2: The Law of Discipline</div>
+            <div class="activity-hint">Professor Luman commands: do not use magic first until it is allowed by his law. What will you do?</div>
+            <div class="btn-row">
+              <button class="btn-gold" id="btnObey">✓ Obey the Law (Wait for Professor Luman)</button>
+              <button class="btn-danger" id="btnDisobey">⚡ Disobey & Cast Early</button>
+            </div>
+            ${state.choiceMade === "obey" ? `<div class="feedback-pill">Wise choice! Discipline honored. (+20 Discipline)</div>` : ""}
+            ${state.choiceMade === "disobey" ? `<div class="feedback-pill warn">Warning! Professor Luman senses disobedience to the law!</div>` : ""}
+          </div>
+        `;
+      } else if (scene.activityType === "detectOrbs") {
+        activityHTML = `
+          <div class="activity-box">
+            <div class="activity-title">👁️ Academy Trial 3: Spot the Forbidden Spells (${state.orbsDetected}/3)</div>
+            <div class="activity-hint">Tap the glowing dark & mistrusting spell orbs as they appear so Professor Luman spots the sorcery.</div>
+            <div class="spell-arena" id="orbArena"></div>
+            ${state.orbsDetected >= 3 ? `<div class="feedback-pill">All forbidden spells detected! Ready to reveal the image.</div>` : ""}
+          </div>
+        `;
+      } else if (scene.activityType === "mirror") {
+        activityHTML = `
+          <div class="activity-box">
+            <div class="activity-title">🔮 Academy Trial 4: Professor Luman's Vision</div>
+            <div class="activity-hint">${state.mirrorRevealed ? "The arcane mirror revealed the rule-breaking sorcerers!" : "Tap the glowing Arcane Mirror to reveal the image of the fellow classmates."}</div>
+            <div class="vision-mirror" id="visionMirror">
+              ${state.mirrorRevealed ? "👁️‍🗨️" : "✨"}
+              <span style="font-family:'Cinzel',serif; font-size:0.78rem; color:var(--gold); margin-top:6px;">
+                ${state.mirrorRevealed ? "Sorcery Revealed!" : "Tap to Reveal"}
+              </span>
+            </div>
+            ${state.mirrorRevealed ? `<div class="feedback-pill warn">Image confirmed: forbidden sorcery detected among few classmates.</div>` : ""}
+          </div>
+        `;
+      } else if (scene.activityType === "banishSigils") {
+        activityHTML = `
+          <div class="activity-box">
+            <div class="activity-title">⚔️ Final Trial: Kill All Dark Sides Magic (${state.sigilsBanished}/4)</div>
+            <div class="activity-hint">Shatter all 4 forbidden sorcery sigils to enforce Professor Luman's expulsion verdict!</div>
+            <div class="spell-arena" id="sigilArena"></div>
+            ${state.sigilsBanished >= 4 ? `<div class="feedback-pill">All dark side magic banished by the law! Advance to the Moral Lesson.</div>` : ""}
+          </div>
+        `;
+      } else if (scene.activityType === "moral") {
+        activityHTML = `
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-val">${state.disciplineScore}</div>
+              <div class="stat-lbl">Discipline Score</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val">${state.darkBanished}</div>
+              <div class="stat-lbl">Dark Spells Banished</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val">${state.disobedienceCount}</div>
+              <div class="stat-lbl">Warnings Triggered</div>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn-gold" id="btnReplay">↻ Replay Story</button>
+            <button class="btn-outline" id="btnMoralCopy">📜 Read / Copy Full Exact Story</button>
+          </div>
+        `;
+      }
+
+      root.innerHTML = `
+        <div class="stage-card">
+          <div class="scene-tag">${scene.tag}</div>
+          <h2 class="scene-title">${scene.title}</h2>
+
+          <div class="voice-bar">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:7px;">
+              <button class="ctrl-btn" id="btnSpeakPlay">▶ Read Aloud</button>
+              <button class="ctrl-btn" id="btnSpeakPause">⏸ Pause/Resume</button>
+              <button class="ctrl-btn" id="btnSpeakStop">⏹ Stop</button>
+            </div>
+            <select class="voice-select" id="voiceSelect" aria-label="Narrator Voice">
+              ${buildVoiceOptionsHTML()}
+            </select>
+          </div>
+
+          <div class="story-scroll">
+            <div class="speaker-pill ${scene.speakerClass}">${scene.speaker}</div>
+            <div>${scene.text}</div>
+          </div>
+
+          ${activityHTML}
+
+          <div class="nav-footer">
+            <button class="btn-outline" id="btnPrev">${state.sceneIndex === 0 ? "← Title" : "← Previous"}</button>
+            <button class="btn-gold" id="btnNext" ${state.sceneIndex === SCENES.length - 1 ? 'style="display:none;"' : ""}>
+              Next Scene →
+            </button>
+          </div>
+        </div>
+      `;
+
+      // Bind Voice Bar
+      document.getElementById("btnSpeakPlay").addEventListener("click", () => {
+        audio.unlock();
+        voice.speak(scene.text, scene.voicePreset);
+      });
+      document.getElementById("btnSpeakPause").addEventListener("click", () => voice.pause());
+      document.getElementById("btnSpeakStop").addEventListener("click", () => voice.stop());
+      document.getElementById("voiceSelect").addEventListener("change", (e) => {
+        state.selectedVoiceURI = e.target.value;
+      });
+
+      // Bind Scene-specific Mini-Games
+      if (scene.activityType === "relics") {
+        root.querySelectorAll(".relic-card").forEach(card => {
+          card.addEventListener("click", (e) => {
+            const key = card.dataset.relic;
+            if (!state.relicsFound[key]) {
+              state.relicsFound[key] = true;
+              state.disciplineScore += 5;
+            }
+            if (key === "dark" || key === "mistrust") {
+              audio.playDarkZap();
+              spawnBurst(e.clientX, e.clientY, "#f43f5e", 22);
+            } else {
+              audio.playPotionSparkle();
+              spawnBurst(e.clientX, e.clientY, "#34d399", 22);
+            }
+            render();
+          });
+        });
+      }
+
+      if (scene.activityType === "choice") {
+        document.getElementById("btnObey").addEventListener("click", (e) => {
+          if (state.choiceMade !== "obey") state.disciplineScore += 20;
+          state.choiceMade = "obey";
+          audio.playChime();
+          spawnBurst(e.clientX, e.clientY, "#34d399", 24);
+          render();
+        });
+        document.getElementById("btnDisobey").addEventListener("click", (e) => {
+          state.choiceMade = "disobey";
+          state.disobedienceCount += 1;
+          audio.playDarkZap();
+          triggerShake();
+          spawnBurst(e.clientX, e.clientY, "#f43f5e", 28);
+          render();
+        });
+      }
+
+      if (scene.activityType === "detectOrbs") {
+        const arena = document.getElementById("orbArena");
+        const labels = ["Dark Spell", "Mistrust", "Dark Spell"];
+        const positions = [
+          { left: "14%", top: "24%" },
+          { left: "44%", top: "48%" },
+          { left: "72%", top: "22%" }
+        ];
+        if (state.orbsDetected < 3) {
+          for (let i = state.orbsDetected; i < 3; i++) {
+            const orb = document.createElement("div");
+            orb.className = "spell-orb dark";
+            orb.style.left = positions[i].left;
+            orb.style.top = positions[i].top;
+            orb.innerHTML = `<span style="font-size:1.2rem;">🌑</span><span>${labels[i]}</span>`;
+            orb.addEventListener("click", (e) => {
+              state.orbsDetected++;
+              state.disciplineScore += 10;
+              audio.playDarkZap();
+              spawnBurst(e.clientX, e.clientY, "#fb7185", 24);
+              render();
+            });
+            arena.appendChild(orb);
+          }
+        } else {
+          arena.innerHTML = `<div style="height:100%; display:flex; align-items:center; justify-content:center; font-family:'Cinzel',serif; color:var(--emerald); font-size:1.05rem;">✓ All forbidden spells spotted!</div>`;
+        }
+      }
+
+      if (scene.activityType === "mirror") {
+        document.getElementById("visionMirror").addEventListener("click", (e) => {
+          if (!state.mirrorRevealed) {
+            state.mirrorRevealed = true;
+            state.disciplineScore += 15;
+          }
+          audio.playGongShatter();
+          triggerShake();
+          spawnBurst(e.clientX, e.clientY, "#c084fc", 30);
+          render();
+        });
+      }
+
+      if (scene.activityType === "banishSigils") {
+        const arena = document.getElementById("sigilArena");
+        const sigilPos = [
+          { left: "10%", top: "20%", label: "Dark Side" },
+          { left: "34%", top: "50%", label: "Mistrust" },
+          { left: "58%", top: "18%", label: "Sorcery" },
+          { left: "78%", top: "48%", label: "Disobey" }
+        ];
+        if (state.sigilsBanished < 4) {
+          for (let i = state.sigilsBanished; i < 4; i++) {
+            const orb = document.createElement("div");
+            orb.className = "spell-orb sigil";
+            orb.style.left = sigilPos[i].left;
+            orb.style.top = sigilPos[i].top;
+            orb.innerHTML = `<span style="font-size:1.25rem;">⚡</span><span>${sigilPos[i].label}</span>`;
+            orb.addEventListener("click", (e) => {
+              state.sigilsBanished++;
+              state.darkBanished++;
+              state.disciplineScore += 15;
+              audio.playGongShatter();
+              triggerShake();
+              spawnBurst(e.clientX, e.clientY, "#e879f9", 30);
+              render();
+            });
+            arena.appendChild(orb);
+          }
+        } else {
+          arena.innerHTML = `<div style="height:100%; display:flex; align-items:center; justify-content:center; font-family:'Cinzel',serif; color:var(--gold); font-size:1.1rem;">✦ Dark Magic Expelled by the Law! ✦</div>`;
+        }
+      }
+
+      if (scene.activityType === "moral") {
+        document.getElementById("btnReplay").addEventListener("click", () => {
+          audio.playChime();
+          state.sceneIndex = 0;
+          state.disciplineScore = 0;
+          state.disobedienceCount = 0;
+          state.darkBanished = 0;
+          state.relicsFound = { potions: false, dark: false, legendary: false, mistrust: false };
+          state.choiceMade = null;
+          state.orbsDetected = 0;
+          state.mirrorRevealed = false;
+          state.sigilsBanished = 0;
+          render();
+          if (state.autoVoice) voice.speak(SCENES[0].text, SCENES[0].voicePreset);
+        });
+        document.getElementById("btnMoralCopy").addEventListener("click", openStoryModal);
+      }
+
+      // Navigation
+      document.getElementById("btnPrev").addEventListener("click", () => {
+        audio.playChime();
+        voice.stop();
+        if (state.sceneIndex === 0) {
+          state.screen = "title";
+        } else {
+          state.sceneIndex--;
+        }
+        render();
+        if (state.screen === "scene" && state.autoVoice) {
+          const s = SCENES[state.sceneIndex];
+          voice.speak(s.text, s.voicePreset);
+        }
+      });
+
+      const btnNext = document.getElementById("btnNext");
+      if (btnNext) {
+        btnNext.addEventListener("click", (e) => {
+          if (state.sceneIndex < SCENES.length - 1) {
+            state.sceneIndex++;
+            if (state.sceneIndex === SCENES.length - 1) {
+              audio.playVictoryChord();
+              spawnBurst(e.clientX, e.clientY, "#f4c45d", 36);
+            } else {
+              audio.playChime();
+              spawnBurst(e.clientX, e.clientY, "#38bdf8", 18);
+            }
+            render();
+            if (state.autoVoice) {
+              const s = SCENES[state.sceneIndex];
+              voice.speak(s.text, s.voicePreset);
+            }
+          }
+        });
+      }
+    }
+
+    // =========================================================================
+    // 8. FULL STORY MODAL & COPY-PASTE (IFRAME-SAFE execCommand)
+    // =========================================================================
+    function openStoryModal() {
+      audio.playChime();
+      document.getElementById("verbatimStoryBox").textContent = FULL_ORIGINAL_STORY;
+      document.getElementById("storyModal").classList.add("open");
+    }
+
+    function closeStoryModal() {
+      document.getElementById("storyModal").classList.remove("open");
+    }
+
+    function copyFullStory() {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = FULL_ORIGINAL_STORY;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) {
+          audio.playChime();
+          showToast("✓ Exact full story copied to clipboard!");
+        } else {
+          showToast("Please select the text and copy manually.");
+        }
+      } catch (err) {
+        showToast("Please select the text and copy manually.");
+      }
+    }
+
+    // =========================================================================
+    // 9. PERSISTENT BAR LISTENERS
+    // =========================================================================
+    document.getElementById("btnToggleMusic").addEventListener("click", (e) => {
+      audio.unlock();
+      state.musicOn = !state.musicOn;
+      e.currentTarget.classList.toggle("active", state.musicOn);
+      e.currentTarget.textContent = state.musicOn ? "🎵 Music: ON" : "🎵 Music: OFF";
+    });
+
+    document.getElementById("btnToggleSfx").addEventListener("click", (e) => {
+      state.sfxOn = !state.sfxOn;
+      e.currentTarget.classList.toggle("active", state.sfxOn);
+      e.currentTarget.textContent = state.sfxOn ? "✨ SFX: ON" : "✨ SFX: OFF";
+    });
+
+    document.getElementById("btnToggleAutoVoice").addEventListener("click", (e) => {
+      state.autoVoice = !state.autoVoice;
+      e.currentTarget.classList.toggle("active", state.autoVoice);
+      e.currentTarget.textContent = state.autoVoice ? "🗣️ Auto-Voice: ON" : "🗣️ Auto-Voice: OFF";
+      if (!state.autoVoice) voice.stop();
+    });
+
+    document.getElementById("volumeSlider").addEventListener("input", (e) => {
+      audio.setVolume(parseFloat(e.target.value));
+    });
+
+    document.getElementById("btnOpenStory").addEventListener("click", openStoryModal);
+    document.getElementById("btnCloseStory").addEventListener("click", closeStoryModal);
+    document.getElementById("btnCopyStory").addEventListener("click", copyFullStory);
+    document.getElementById("btnReadFullStory").addEventListener("click", () => {
+      audio.unlock();
+      voice.speak(FULL_ORIGINAL_STORY, "narrator");
+    });
+
+    document.getElementById("storyModal").addEventListener("click", (e) => {
+      if (e.target.id === "storyModal") closeStoryModal();
+    });
+
+    // =========================================================================
+    // 10. BOOTSTRAP ON LOAD
+    // =========================================================================
+    window.addEventListener("load", () => {
+      resizeCanvas();
+      animateCanvas();
+      render();
+    });
+  </script>
+</body>
+</html>
